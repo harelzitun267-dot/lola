@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>לולה 💙</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;500;700;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg1: #0a0f1f; --bg2: #1a1035; --bg3: #2a1045;
+    --pink: #ff6eb4; --purple: #a66eff; --blue: #8ac4ff;
+    --green: #4dd97a; --gold: #ffb84d;
+  }
+  body.theme-blue { --bg1: #0a1a2f; --bg2: #10305a; --bg3: #104a7a; --pink: #4db8ff; --purple: #4d8aff; }
+  body.theme-purple { --bg1: #1a0a2f; --bg2: #30105a; --bg3: #4a107a; --pink: #c46eff; --purple: #8a4dff; }
+  body { 
+    font-family: 'Heebo', sans-serif; 
+    background: 
+      radial-gradient(circle at 15% 20%, rgba(255,110,180,0.18) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(138,196,255,0.18) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(166,110,255,0.10) 0%, transparent 60%),
+      linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+    background-attachment: fixed;
+    color: #f0f4ff; 
+    min-height: 100vh; 
+    padding: 16px; 
+    overflow-x: hidden; 
+    animation: bgFloat 20s ease-in-out infinite;
+    transition: background 0.5s;
+  }
+  @keyframes bgFloat {
+    0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%, 0% 0%; }
+    50% { background-position: 10% 10%, 90% 90%, 40% 60%, 0% 0%; }
+  }
+  .hidden { display: none !important; }
+  
+  #lock { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh; text-align: center; gap: 20px; }
+  #lock h1 { font-size: 42px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, var(--pink), var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  #lock input { width: 240px; padding: 14px 18px; border-radius: 14px; border: 2px solid #3a4a7a; background: rgba(10,15,31,0.8); color: #fff; font-size: 16px; text-align: center; font-family: inherit; outline: none; transition: border 0.3s; }
+  #lock input:focus { border-color: var(--blue); }
+  #lock button { padding: 14px 36px; border-radius: 14px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 16px; font-weight: 700; font-family: inherit; box-shadow: 0 6px 24px rgba(255,110,180,0.4); transition: transform 0.15s; }
+  #lock button:active { transform: scale(0.95); }
+  #lock .err { color: #ff6b6b; font-size: 14px; min-height: 18px; }
+  #lock .hint { color: #6a7aa0; font-size: 13px; }
+  
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .greet h2 { font-size: 22px; font-weight: 800; }
+  .greet p { font-size: 13px; color: #8a9abf; margin-top: 2px; }
+  .points-badge { background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 900; font-size: 18px; padding: 10px 18px; border-radius: 16px; display: flex; align-items: center; gap: 6px; animation: bounceIn 0.5s; box-shadow: 0 4px 18px rgba(255,184,77,0.4); cursor: pointer; }
+  @keyframes bounceIn { 0% { transform: scale(0); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+  .points-badge small { font-size: 11px; font-weight: 700; opacity: 0.7; }
+  
+  .rank-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, var(--purple), var(--blue)); color: #fff; font-weight: 900; font-size: 11px; margin-top: 4px; }
+  
+  .time-banner { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 14px 18px; margin-bottom: 14px; backdrop-filter: blur(10px); transition: transform 0.3s; }
+  .time-banner:hover { transform: translateY(-2px); }
+  .time-banner img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); transition: transform 0.3s; }
+  .time-banner:hover img { transform: scale(1.05); }
+  .time-banner .txt { flex: 1; }
+  .time-banner .title { font-size: 15px; font-weight: 800; }
+  .time-banner .sub { font-size: 12px; color: #8a9abf; margin-top: 2px; }
+  
+  .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 18px; margin-bottom: 14px; backdrop-filter: blur(10px); transition: transform 0.2s, box-shadow 0.2s; animation: cardIn 0.4s ease; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card p { font-size: 14px; line-height: 1.6; color: #d0d8f0; }
+  
+  .note { background: linear-gradient(135deg, rgba(255,110,180,0.15), rgba(166,110,255,0.15)); border: 1px solid rgba(255,110,180,0.3); font-size: 15px; line-height: 1.7; font-weight: 500; }
+  .note .quote { font-size: 28px; opacity: 0.3; }
+  
+  .days { text-align: center; padding: 24px 18px; background: linear-gradient(135deg, rgba(138,196,255,0.12), rgba(196,138,255,0.12)); border: 1px solid rgba(138,196,255,0.25); }
+  .days .num { font-size: 48px; font-weight: 900; background: linear-gradient(90deg, var(--pink), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .days .lbl { font-size: 14px; color: #8a9abf; margin-top: 4px; }
+  .streak { font-size: 13px; color: var(--green); font-weight: 700; margin-top: 6px; }
+  .streak-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 900; font-size: 12px; margin-top: 6px; }
+  
+  .progress-wrap { width: 100%; height: 12px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 6px; transition: width 0.5s ease; }
+  .progress-label { font-size: 12px; color: #8a9abf; margin-top: 4px; text-align: center; }
+  
+  .puzzle-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .puzzle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; max-width: 340px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: rgba(0,0,0,0.35); padding: 4px; }
+  .puzzle-tile { position: relative; overflow: hidden; border-radius: 6px; cursor: pointer; border: 2px solid transparent; aspect-ratio: 1; transition: transform 0.15s, border 0.15s; background: #000; }
+  .puzzle-tile.selected { border-color: var(--pink); transform: scale(0.94); }
+  .puzzle-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  
+  .btn { padding: 12px 20px; border-radius: 14px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; transition: transform 0.15s, box-shadow 0.15s; }
+  .btn:active { transform: scale(0.95); }
+  .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; box-shadow: 0 4px 18px rgba(255,110,180,0.4); }
+  .btn-primary:hover { box-shadow: 0 6px 24px rgba(255,110,180,0.6); }
+  .btn-green { background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; box-shadow: 0 4px 18px rgba(77,217,122,0.4); }
+  .btn-green:hover { box-shadow: 0 6px 24px rgba(77,217,122,0.6); }
+  .btn-ghost { background: rgba(255,255,255,0.08); color: #d0d8f0; border: 1px solid rgba(255,255,255,0.15); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  
+  .mission-box { text-align: center; padding: 8px 0; }
+  .mission-type { font-size: 12px; color: var(--pink); font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+  .mission-text { font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .mission input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 2px solid #3a4a7a; background: rgba(10,15,31,0.8); color: #fff; font-size: 15px; font-family: inherit; margin-top: 12px; outline: none; text-align: center; }
+  .mission input:focus { border-color: var(--blue); }
+  .mission .msg { font-size: 13px; margin-top: 8px; min-height: 18px; }
+  
+  .mission-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .mission-option { padding: 10px 16px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #d0d8f0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .mission-option:hover { background: rgba(255,255,255,0.12); border-color: var(--blue); }
+  .mission-option.selected { background: linear-gradient(135deg, var(--pink), var(--purple)); border-color: var(--pink); color: #fff; transform: scale(1.05); }
+  
+  .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s; }
+  .shop-item:hover { transform: translateX(-4px); background: rgba(255,255,255,0.08); }
+  .shop-item .info { flex: 1; }
+  .shop-item .name { font-size: 14px; font-weight: 700; }
+  .shop-item .price { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+  .shop-item.bought { opacity: 0.5; }
+  .shop-item .buy { padding: 8px 16px; border-radius: 10px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 800; font-size: 13px; font-family: inherit; transition: transform 0.15s; }
+  .shop-item .buy:active { transform: scale(0.95); }
+  .shop-item .buy:disabled { opacity: 0.4; cursor: not-allowed; }
+  .shop-item .owned { font-size: 12px; color: var(--green); font-weight: 700; }
+  
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .tabs::-webkit-scrollbar { height: 4px; }
+  .tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+  .tab { padding: 10px 18px; border-radius: 12px; border: none; cursor: pointer; background: rgba(255,255,255,0.06); color: #8a9abf; font-family: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; transition: all 0.2s; }
+  .tab:hover { background: rgba(255,255,255,0.12); }
+  .tab.active { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; box-shadow: 0 4px 14px rgba(255,110,180,0.4); }
+  
+  .slot-grid { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
+  .slot-cell { width: 64px; height: 64px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; transition: all 0.2s; }
+  .slot-cell.win { border-color: var(--gold); background: rgba(255,184,77,0.2); animation: slotWin 0.5s ease-in-out infinite; }
+  @keyframes slotWin { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  
+  .achievement { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; margin-bottom: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s; }
+  .achievement:hover { transform: translateX(-3px); }
+  .achievement.unlocked { background: linear-gradient(135deg, rgba(107,255,158,0.15), rgba(77,217,122,0.1)); border-color: rgba(107,255,158,0.4); }
+  .achievement .icon { font-size: 24px; }
+  .achievement .text { flex: 1; }
+  .achievement .title { font-size: 14px; font-weight: 700; }
+  .achievement .desc { font-size: 12px; color: #8a9abf; margin-top: 2px; }
+  .achievement .check { font-size: 18px; }
+  
+  .chat-box { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; padding: 8px; }
+  .chat-msg { padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 80%; word-wrap: break-word; animation: msgIn 0.3s; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .chat-msg.me { background: rgba(255,110,180,0.2); border: 1px solid rgba(255,110,180,0.4); align-self: flex-start; }
+  .chat-msg.her { background: rgba(138,196,255,0.15); border: 1px solid rgba(138,196,255,0.3); align-self: flex-end; }
+  .chat-input { display: flex; gap: 8px; margin-top: 10px; }
+  .chat-input input { flex: 1; padding: 10px 14px; border-radius: 12px; border: 2px solid #3a4a7a; background: rgba(10,15,31,0.8); color: #fff; font-size: 14px; font-family: inherit; outline: none; }
+  .chat-input input:focus { border-color: var(--blue); }
+  .chat-input button { padding: 10px 18px; border-radius: 12px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-weight: 700; font-family: inherit; }
+  .chat-input button:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.2s; }
+  .gallery-grid img:hover { transform: scale(1.05); }
+  
+  .letter { background: linear-gradient(135deg, rgba(255,110,180,0.15), rgba(166,110,255,0.15)); border: 1px solid rgba(255,110,180,0.3); padding: 18px; border-radius: 16px; font-size: 15px; line-height: 1.7; }
+  
+  .calendar-list { display: flex; flex-direction: column; gap: 8px; }
+  .calendar-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+  .calendar-item .month { font-weight: 700; }
+  .calendar-item .reward { font-size: 13px; color: var(--gold); font-weight: 700; }
+  .calendar-item.bday { background: linear-gradient(135deg, rgba(255,110,180,0.2), rgba(255,184,77,0.2)); border-color: rgba(255,184,77,0.5); }
+  .calendar-item .claim-btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; font-weight: 700; font-size: 12px; font-family: inherit; transition: transform 0.15s; }
+  .calendar-item .claim-btn:active { transform: scale(0.9); }
+  .calendar-item .claim-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .calendar-event { font-size: 12px; color: #8a9abf; margin-top: 4px; }
+  .calendar-item.anniversary { background: linear-gradient(135deg, rgba(255,110,180,0.3), rgba(166,110,255,0.3)); border-color: var(--pink); }
+  .calendar-item.current { border-color: var(--blue); box-shadow: 0 0 12px rgba(138,196,255,0.3); }
+  
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; padding: 14px 28px; border-radius: 16px; font-weight: 800; font-size: 15px; transition: transform 0.3s; z-index: 999; }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  
+  .love-letter-box { background: linear-gradient(135deg, rgba(255,110,180,0.25), rgba(166,110,255,0.2)); border: 1px solid rgba(255,110,180,0.5); padding: 18px; border-radius: 16px; font-size: 15px; line-height: 1.8; font-weight: 500; animation: letterIn 0.4s ease; }
+  @keyframes letterIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .love-letter-box .heart { font-size: 22px; display: block; text-align: center; margin-bottom: 8px; }
+  
+  .letter-locked { background: linear-gradient(135deg, rgba(138,196,255,0.15), rgba(166,110,255,0.1)); border: 1px dashed rgba(138,196,255,0.4); padding: 18px; border-radius: 16px; text-align: center; font-size: 14px; color: #8a9abf; }
+  .letter-locked .lock-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .letter-locked .time { font-weight: 900; color: var(--blue); font-size: 16px; margin-top: 4px; display: block; }
+  
+  .music-controls { display: flex; gap: 8px; }
+  .music-controls .btn { flex: 1; }
+  
+  .today-status { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .today-status span { padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+  .today-status span.done { background: rgba(107,255,158,0.15); border-color: rgba(107,255,158,0.4); color: var(--green); }
+  
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat-item { padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); text-align: center; }
+  .stat-item .num { font-size: 24px; font-weight: 900; background: linear-gradient(90deg, var(--pink), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-item .lbl { font-size: 11px; color: #8a9abf; margin-top: 2px; }
+  
+  .theme-switcher { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+  .theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: transform 0.2s, border 0.2s; }
+  .theme-btn:hover { transform: scale(1.1); }
+  .theme-btn.active { border-color: #fff; transform: scale(1.1); }
+  .theme-btn.dark { background: linear-gradient(135deg, #0a0f1f, #2a1045); }
+  .theme-btn.blue { background: linear-gradient(135deg, #0a1a2f, #104a7a); }
+  .theme-btn.purple { background: linear-gradient(135deg, #1a0a2f, #4a107a); }
+  
+  .confetti { position: fixed; top: -10px; width: 10px; height: 10px; border-radius: 2px; z-index: 998; pointer-events: none; animation: confettiFall 2.5s linear forwards; }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  
+  .shake { animation: shake 0.4s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  
+  .daily-gift { background: linear-gradient(135deg, rgba(255,184,77,0.2), rgba(255,110,180,0.2)); border: 1px solid rgba(255,184,77,0.5); text-align: center; padding: 20px; }
+  .daily-gift .gift-icon { font-size: 48px; margin-bottom: 10px; animation: giftPulse 1.5s ease-in-out infinite; }
+  @keyframes giftPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  
+  .timer-box { text-align: center; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 12px; margin-top: 8px; }
+  .timer-box .time { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .timer-box .lbl { font-size: 12px; color: #8a9abf; }
+  
+  .now-playing { font-size: 13px; color: var(--blue); font-weight: 700; text-align: center; margin-top: 8px; min-height: 18px; }
+  
+  #ytPlayer { width: 100%; height: 0; overflow: hidden; }
+  
+  @media (max-width: 480px) {
+    body { padding: 10px; }
+    header { flex-direction: column; gap: 10px; }
+    .greet h2 { font-size: 18px; }
+    .puzzle-grid { max-width: 100%; }
+    .tabs { gap: 4px; }
+    .tab { padding: 8px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <h1>לולה 💙</h1>
+  <p class="hint">בחרי איך להיכנס 💫</p>
+  <input id="pw" type="password" placeholder="סיסמה (לא חובה)..." autocomplete="off">
+  <button onclick="checkPw()">כניסה עם סיסמה</button>
+  <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center;">
+    <button onclick="quickLogin('lola')" style="background:linear-gradient(135deg,#4dd97a,#2ab85a);">💙 כניסה כלולה</button>
+    <button onclick="quickLogin('admin')" style="background:linear-gradient(135deg,#a66eff,#8ac4ff);">🔐 כניסה להראל</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="greet">
+      <h2 id="greetText">בוקר טוב, לולה 💙</h2>
+      <p id="dateText"></p>
+      <div class="rank-badge" id="rankBadge">🌱 מתחילה</div>
+    </div>
+    <div class="points-badge" onclick="showStats()">⭐ <span id="pointsVal">0</span> <small>נק'</small></div>
+  </header>
+
+  <div class="time-banner">
+    <img id="timeImg" src="https://i.imgur.com/GycxGAw.jpg" alt="">
+    <div class="txt">
+      <div class="title" id="timeTitle">🌅 בוקר טוב</div>
+      <div class="sub" id="timeSub">יום חדש, הזדמנות חדשה 💫</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="home">🏠 בית</button>
+    <button class="tab" data-tab="puzzle">🧩 פאזל</button>
+    <button class="tab" data-tab="mission">🎯 משימה</button>
+    <button class="tab" data-tab="slot">🎰 מזל</button>
+    <button class="tab" data-tab="shop">🛍️ חנות</button>
+    <button class="tab" data-tab="achievements">🏆 הישגים</button>
+    <button class="tab" data-tab="chat">💬 צ'אט</button>
+    <button class="tab" data-tab="calendar">📅 לוח</button>
+    <button class="tab" data-tab="gallery">📸 גלריה</button>
+    <button class="tab" data-tab="stats">📊 סטטיסטיקות</button>
+    <button class="tab" data-tab="settings">⚙️ הגדרות</button>
+    <button class="tab" data-tab="explain">📖 הסבר</button>
+  </div>
+
+  <div id="tab-home">
+    <div class="card note">
+      <div class="quote">❝</div>
+      <p id="dailyNote"></p>
+    </div>
+    <div class="card days">
+      <div class="num" id="daysNum">0</div>
+      <div class="lbl">ימים ביחד 💙</div>
+      <div class="streak" id="streakText"></div>
+    </div>
+    <div class="card">
+      <h3>🎁 פרס הפתעה יומי</h3>
+      <div class="daily-gift">
+        <div class="gift-icon">🎁</div>
+        <p id="giftText" style="margin-bottom:12px;">לחצי על המתנה וקבלי בונוס!</p>
+        <button class="btn btn-primary" style="width:100%;" onclick="claimDailyGift()" id="giftBtn">🎁 פתחי מתנה</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📊 התקדמות יומית</h3>
+      <div class="progress-wrap"><div class="progress-bar" id="dailyProgressBar" style="width:0%;"></div></div>
+      <div class="progress-label" id="dailyProgressLabel">0/3 משימות הושלמו</div>
+    </div>
+    <div class="card">
+      <h3>⏰ טיימר יומי</h3>
+      <div class="timer-box">
+        <div class="time" id="timerValue">00:00:00</div>
+        <div class="lbl">עד איפוס המשימות</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💌 מכתב אהבה יומי</h3>
+      <p style="margin-bottom:12px;">המכתב נפתח רק בין השעות 8:00–24:00 💙</p>
+      <button class="btn btn-primary" style="width:100%;" onclick="showLoveLetter()">💌 פתחי מכתב</button>
+      <div id="loveLetter" class="hidden" style="margin-top:14px;"></div>
+    </div>
+    <div class="card">
+      <h3>🌙 מכתב לילה טוב</h3>
+      <p style="margin-bottom:12px;">המכתב נפתח רק בין 20:00–1:00 🌙</p>
+      <button class="btn btn-primary" style="width:100%;" onclick="showGoodnight()">📖 פתחי מכתב</button>
+      <div id="goodnightLetter" class="hidden" style="margin-top:14px;"></div>
+    </div>
+    <div class="card">
+      <h3>🎵 מוזיקה</h3>
+      <p style="margin-bottom:12px;">שירים יפים 💙</p>
+      <div class="music-controls">
+        <button class="btn btn-green" onclick="toggleMusic()" id="musicBtn">▶️ PLAY</button>
+        <button class="btn btn-ghost" onclick="nextSong()">⏭️ שיר הבא</button>
+      </div>
+      <div class="now-playing" id="nowPlaying"></div>
+      <div id="ytPlayer"></div>
+    </div>
+    <div class="card">
+      <h3>📅 מה קורה היום?</h3>
+      <div class="today-status" id="todayStatus"></div>
+    </div>
+  </div>
+
+  <div id="tab-puzzle" class="hidden">
+    <div class="card">
+      <h3>🧩 הפאזל שלנו</h3>
+      <p style="margin-bottom:12px;">סדרו את התמונה שלנו — לחצו על שתי חתיכות להחליף ביניהן.</p>
+      <div class="puzzle-wrap">
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+        <div class="puzzle-actions">
+          <button class="btn btn-ghost" onclick="shufflePuzzle()">🔄 ערבב מחדש</button>
+          <button class="btn btn-green" onclick="checkPuzzle()" id="checkBtn">✅ בדוק</button>
+        </div>
+        <p id="puzzleMsg" style="font-size:13px; text-align:center; min-height:18px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-mission" class="hidden">
+    <div class="card">
+      <h3>🎯 המשימה היומית</h3>
+      <div class="mission-box">
+        <div class="mission-type" id="missionType"></div>
+        <div class="mission-text" id="missionText"></div>
+        <div id="missionAnswerWrap"></div>
+        <div class="msg" id="missionMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-slot" class="hidden">
+    <div class="card">
+      <h3>🎰 מכונת המזל</h3>
+      <p style="margin-bottom:12px;">סיבוב אחד ביום — בונוס נקודות 🎁</p>
+      <div class="slot-grid" id="slotGrid">
+        <div class="slot-cell">❓</div>
+        <div class="slot-cell">❓</div>
+        <div class="slot-cell">❓</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="spinSlot()" id="slotBtn">🎲 סובב!</button>
+      <p id="slotMsg" style="font-size:13px; text-align:center; margin-top:10px; min-height:18px;"></p>
+    </div>
+  </div>
+
+  <div id="tab-shop" class="hidden">
+    <div class="card">
+      <h3>🛍️ החנות שלנו</h3>
+      <p style="margin-bottom:12px;">צוברים נקודות — קונים הטבות אמיתיות 💙</p>
+      <div id="shopList"></div>
+    </div>
+  </div>
+
+  <div id="tab-achievements" class="hidden">
+    <div class="card">
+      <h3>🏆 הישגים</h3>
+      <p style="margin-bottom:12px;">תגים שנפתחים כשעושים דברים 💫</p>
+      <div id="achievementsList"></div>
+    </div>
+  </div>
+
+  <div id="tab-chat" class="hidden">
+    <div class="card">
+      <h3>💬 צ'אט שלנו</h3>
+      <p style="margin-bottom:12px;">כתבי לי הודעה — זה נשמר 💌</p>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="כתבי הודעה..." autocomplete="off">
+        <button onclick="sendChat()" id="chatSendBtn">שלחי</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-calendar" class="hidden">
+    <div class="card">
+      <h3>📅 לוח השנה שלנו</h3>
+      <p style="margin-bottom:12px;">כל חודש — אירועים, ימי הולדת ופרס 💙</p>
+      <div class="calendar-list" id="calendarList"></div>
+    </div>
+  </div>
+
+  <div id="tab-gallery" class="hidden">
+    <div class="card">
+      <h3>📸 הגלריה שלנו</h3>
+      <p style="margin-bottom:12px;">כל התמונות שלנו במקום אחד 💙</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <div id="tab-stats" class="hidden">
+    <div class="card">
+      <h3>📊 הסטטיסטיקות שלנו</h3>
+      <p style="margin-bottom:12px;">הכל על המסע שלנו 💙</p>
+      <div class="stat-grid" id="statsGrid"></div>
+    </div>
+  </div>
+
+  <div id="tab-settings" class="hidden">
+    <div class="card">
+      <h3>⚙️ הגדרות</h3>
+      <p style="margin-bottom:12px;">התאימי את האתר לטעמך 💫</p>
+      <h4 style="font-size:14px; margin-bottom:8px;">🎨 ערכת נושא</h4>
+      <div class="theme-switcher">
+        <div class="theme-btn dark" onclick="setTheme('dark')" id="themeDark"></div>
+        <div class="theme-btn blue" onclick="setTheme('blue')" id="themeBlue"></div>
+        <div class="theme-btn purple" onclick="setTheme('purple')" id="themePurple"></div>
+      </div>
+      <h4 style="font-size:14px; margin:16px 0 8px;">💾 גיבוי נתונים</h4>
+      <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="exportData()">📤 ייצוא גיבוי</button>
+      <button class="btn btn-ghost" style="width:100%;" onclick="importData()">📥 ייבוא גיבוי</button>
+      <input type="file" id="importFile" style="display:none;" accept=".json">
+      <h4 style="font-size:14px; margin:16px 0 8px;">🔊 צלילים</h4>
+      <button class="btn btn-ghost" style="width:100%;" onclick="toggleSound()" id="soundBtn">🔇 צלילים כבויים</button>
+    </div>
+  </div>
+
+  <div id="tab-explain" class="hidden">
+    <div class="card">
+      <h3>📖 הסבר על האתר</h3>
+      <p style="margin-bottom:12px;">מה כל דבר פה עושה? הנה הכל:</p>
+      <div class="letter" id="explainText"></div>
+    </div>
+  </div>
+</div>
+
+<div id="adminPanel" class="hidden" style="position:fixed; inset:0; background:rgba(5,8,18,0.97); z-index:2000; overflow-y:auto; padding:20px;">
+  <div style="max-width:500px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="font-size:20px;">🔐 פאנל ניהול — הראל</h2>
+      <button class="btn btn-ghost" onclick="closeAdminPanel()">✕ סגור</button>
+    </div>
+    <div class="card">
+      <h3>📊 התקדמות לולה</h3>
+      <div id="adminProgress" style="margin-top:12px;"></div>
+    </div>
+    <div class="card">
+      <h3>⭐ נתונים</h3>
+      <div id="adminStats" class="stat-grid" style="margin-top:12px;"></div>
+    </div>
+    <div class="card">
+      <h3>🎁 מתן נקודות ידני</h3>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <input id="adminPointsInput" type="number" placeholder="כמה נקודות?" style="flex:1; padding:10px; border-radius:10px; border:2px solid #3a4a7a; background:rgba(10,15,31,0.8); color:#fff; font-family:inherit; text-align:center;">
+        <button class="btn btn-green" onclick="adminGivePoints()">תן</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🔄 פעולות</h3>
+      <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="adminResetDay()">♻️ איפוס יום (פאזל/משימה/מזל)</button>
+      <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="adminResetAll()">🗑️ איפוס הכל (בזהירות!)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+const PASSWORD = "lola2025";
+const ADMIN_PASSWORD = "haral2025";
+const START_DATE = new Date("2025-03-02T00:00:00");
+const DAILY_POINTS = 50;
+const LOVE_LETTER_HOURS = { start: 8, end: 24 };
+const GOODNIGHT_HOURS = { start: 20, end: 1 };
+
+const IMAGES = [
+  "https://i.imgur.com/GycxGAw.jpg","https://i.imgur.com/ROouVAG.jpg","https://i.imgur.com/FNGQbfD.jpg",
+  "https://i.imgur.com/mziLp8H.jpg","https://i.imgur.com/1gS4yJ3.jpg","https://i.imgur.com/O3D25Rc.jpg",
+  "https://i.imgur.com/Z2fCqPk.jpg","https://i.imgur.com/iX5A8n4.jpg","https://i.imgur.com/mnIj2YW.jpg",
+  "https://i.imgur.com/eHqhSMS.jpg","https://i.imgur.com/B1xmv93.jpg","https://i.imgur.com/cBd2JxF.jpg",
+  "https://i.imgur.com/MOLc2JB.jpg","https://i.imgur.com/NLpk8NR.jpg","https://i.imgur.com/sTCyQim.jpg",
+  "https://i.imgur.com/mGZ4EnP.jpg","https://i.imgur.com/m4f5Z88.jpg","https://i.imgur.com/myG9b7W.jpg",
+  "https://i.imgur.com/qWKv7l3.jpg","https://i.imgur.com/X98Vsqs.jpg","https://i.imgur.com/YmmyHG2.jpg",
+  "https://i.imgur.com/szUC2X2.jpg","https://i.imgur.com/eLGqMeV.jpg","https://i.imgur.com/ZBaBNMO.jpg"
+];
+const MORNING_IMG = "https://i.imgur.com/GycxGAw.jpg";
+const NIGHT_IMG = "https://i.imgur.com/B1xmv93.jpg";
+
+const NOTES = [
+  "היי לולה בוקר טוב ילדה שלי אני רוצה לומר לך שאת הכי יפה בעולם ואני מעריץ שלך ואת הכי חזקה שיש תתני בראש היום ותצליחי בכל מה שתעשי אני תמיד מאחורייך ולנצח אני איתך אני אוהב אותך רצח ילדה שלי 💙",
+  "ליה שלי בוקר טוב נסיכה רציתי לאחל לך יום יפה כמעט כמוך ולומר שאני אובססיבי לך לצורה את הילדה הכי יפה שאני מכיר אל תשכחי את זה אני מעריץ שלך 💙",
+  "בוקר טוב לולה, תתעוררי עם חיוך כי היום מחכה לך משהו טוב. אני חושב עלייך כל הזמן יא מלכה 👑",
+  "וואלה בוקר טוב ילדה, קמתי וחשבתי עלייך. תדעי שאת הדבר הכי טוב שקרה לי, ותצליחי היום בכל מה שתרצי 💪",
+  "לולה בוקר אור, את יודעת שאת הכי יפה בעולם נכון? תזכרי את זה כל היום. אני איתך תמיד 💙",
+  "בוקר טוב נסיכה שלי, היום יום חדש ואת יודעת שאת יכולה הכל. אני גאה בך יא ילדה 💫",
+  "היי ילדה שלי, בוקר טוב! רק רציתי שתדעי שאת הדבר הכי חשוב לי בעולם. תביאי בראש היום 🔥",
+  "בוקר טוב לולה שלי, תפתחי את היום עם חיוך כי מגיע לך. אני אוהב אותך יותר ממה שאת חושבת 💙"
+];
+
+const MISSIONS = [
+  { type: "חידה", q: "מה הדבר שאני הכי אוהב בך בעולם?", a: ["החיוך", "חיוך", "החיוך שלך"], options: ["החיוך", "העיניים", "השיער", "הקול"] },
+  { type: "חידה", q: "מה השם שאני קורא לך מההתחלה?", a: ["לולה", "לולה שלי"], options: ["לולה", "ליה", "ליבי", "ליאור"] },
+  { type: "חידה", q: "מתי הכרנו? (תאריך)", a: ["2.3.2025", "02.03.2025", "2/3/2025", "2.3"], options: ["2.3.2025", "12.5.2025", "1.1.2025", "7.4.2025"] },
+  { type: "מטלה", q: "בחרי את הדבר שהכי אוהבת בעצמך 💙", wordBank: ["החיוך שלי", "העיניים שלי", "השיער שלי", "האופי שלי", "הלב שלי", "הצחוק שלי"] },
+  { type: "מטלה", q: "מה את הכי אוהבת לעשות איתי? 💫", wordBank: ["לצחוק", "לדבר", "לצאת", "לשבת ביחד", "לראות סרט", "לטייל"] },
+  { type: "מטלה", q: "איך את מרגישה היום? 🌸", wordBank: ["שמחה", "רגועה", "עייפה", "נרגשת", "אוהבת", "חולמת"] },
+  { type: "חידה", q: "מה הצבע האהוב עליי?", a: ["כחול", "ורוד", "סגול"], options: ["כחול", "ורוד", "סגול", "אדום"] },
+  { type: "מטלה", q: "בחרי מילה שמתארת אותנו 💙", wordBank: ["אהבה", "חברות", "נצח", "אושר", "בית", "לב"] }
+];
+
+const SHOP = [
+  { id: "flowers", name: "בוקר של פרחים טריים 💐", price: 100 },
+  { id: "food150", name: "להזמין לך אוכל לבחירה עד 150 ₪", price: 250 },
+  { id: "movie", name: "ללכת לסרט ביום שתבחרי! 🎬", price: 500 },
+  { id: "fun_day", name: "יום כיף ולקנות לך מלא מתנות 🎁", price: 750 },
+  { id: "massage", name: "עיסוי זוגי 🕯️", price: 850 },
+  { id: "clothes", name: "לקנות לך בגדים מזארה או חנות שתבחרי עד 500 ₪ 👗", price: 1000 },
+  { id: "makeup", name: "לקנות לך איפור / מוצרי טיפוח עד 400 ₪ 💄", price: 1500 },
+  { id: "restaurant", name: "לקחת אותך למסעדה שתבחרי 🍽️", price: 1750 },
+  { id: "hotel", name: "לקחת אותך לבית מלון בעיר שתבחרי 🏨", price: 2000 },
+  { id: "beach", name: "לקחת אותך לחול 🏖️", price: 5000 }
+];
+
+const ACHIEVEMENTS = [
+  { id: "first_login", icon: "🌟", title: "כניסה ראשונה", desc: "התחלת את המסע" },
+  { id: "streak_3", icon: "🔥", title: "3 ימים ברצף", desc: "התמדה" },
+  { id: "streak_7", icon: "💪", title: "שבוע ברצף", desc: "אלופה" },
+  { id: "streak_30", icon: "👑", title: "חודש ברצף", desc: "מלכה" },
+  { id: "puzzle_5", icon: "🧩", title: "5 פאזלים", desc: "פתרת 5 פאזלים" },
+  { id: "puzzle_10", icon: "🎨", title: "10 פאזלים", desc: "אלופת הפאזלים" },
+  { id: "mission_5", icon: "🎯", title: "5 משימות", desc: "השלמת 5 משימות" },
+  { id: "mission_10", icon: "🏹", title: "10 משימות", desc: "צלפית" },
+  { id: "shop_first", icon: "🛍️", title: "קנייה ראשונה", desc: "קנית בחנות" },
+  { id: "shop_5", icon: "💎", title: "5 קניות", desc: "קונה מנוסה" },
+  { id: "points_1000", icon: "💰", title: "1000 נקודות", desc: "צברת 1000 נקודות" },
+  { id: "points_5000", icon: "🏆", title: "5000 נקודות", desc: "עשירה" }
+];
+
+const GOODNIGHT_LETTERS = [
+  "לילה טוב לולה שלי, את הולכת לישון ואני רוצה שתדעי שאת הדבר הכי יפה בעולם. תחלמי עליי 💙",
+  "לילה טוב נסיכה, היום היה יום טוב איתך. תישני טוב ותחלמי מתוק 💫",
+  "לילה טוב ילדה שלי, אני אוהב אותך יותר ממה שאת חושבת. תישני טוב 💙",
+  "לילה טוב לולה, תזכרי שאת הכי חזקה בעולם. מחר יום חדש, ואני איתך 💪"
+];
+
+const LOVE_LETTERS = [
+  "לולה שלי, כל יום איתך זה מתנה. את מאירה לי את היום ברגע שאת מחייכת 💙",
+  "נסיכה שלי, את לא יודעת כמה את חשובה לי. את הדבר הכי טוב שקרה לי 💫",
+  "ילדה שלי, את יודעת שאת יכולה הכל. אני תמיד מאחורייך, אוהב אותך 💪",
+  "מלכה שלי, את יפה, חכמה וחזקה. תזכרי את זה כל יום 💙",
+  "לולה, את הלב שלי. תודה שאת קיימת 💖"
+];
+
+const SONGS = [
+  { title: "Perfect — Ed Sheeran", id: "2Vv-BfVoq4g" },
+  { title: "All of Me — John Legend", id: "450p7goxZqg" },
+  { title: "A Thousand Years — Christina Perri", id: "rtOvBOTyX00" },
+  { title: "Just the Way You Are — Bruno Mars", id: "LjhCEhWiKXk" },
+  { title: "Thinking Out Loud — Ed Sheeran", id: "lp-EO5I60KA" },
+  { title: "Can't Help Falling in Love — Elvis", id: "vGJTaP6anOU" },
+  { title: "Someone Like You — Adele", id: "hLQl3WQQoQ0" },
+  { title: "Photograph — Ed Sheeran", id: "nSDgHBxUbVQ" }
+];
+
+const RANKS = [
+  { min: 0, name: "🌱 מתחילה" }, { min: 500, name: "🌿 מתקדמת" },
+  { min: 1500, name: "🌸 אלופה" }, { min: 3000, name: "👑 מלכה" },
+  { min: 5000, name: "💎 אגדה" }
+];
+
+const MONTH_EVENTS = {
+  0: ["🎆 ראש השנה האזרחית", "💙 התחלה חדשה"],
+  1: ["💘 ט"ו באב (ולנטיין)", "🌹 חודש האהבה"],
+  2: ["🎂 יום השנה שלנו — 2.3.2025", "🌸 האביב מתחיל"],
+  3: ["🌷 פסח", "☀️ ימים ארוכים"],
+  4: ["🎂 יום ההולדת של לולה — 12.5", "🌺 פריחה"],
+  5: ["☀️ הקיץ מתחיל", "🏖️ חופש"],
+  6: ["🔥 חום הקיץ", "🍉 כיף"],
+  7: ["🌊 סוף הקיץ", "⭐ לילות קסומים"],
+  8: ["🍂 סתיו", "📚 חזרה לשגרה"],
+  9: ["🎃 ליל כל הקדושים", "🍁 עלים נופלים"],
+  10: ["🕯️ חנוכה", "❄️ חורף"],
+  11: ["🎄 סוף השנה", "✨ אור וחג"]
+};
+
+const DEFAULT_STATE = {
+  points: 0, lastDaily: null, streak: 0,
+  puzzleSolved: false, missionSolved: false, slotSpun: false,
+  slotResult: null, dailyGiftClaimed: false,
+  bought: [], achievements: [], chat: [], calendarClaimed: [],
+  totalPuzzles: 0, totalMissions: 0, totalBought: 0,
+  totalGifts: 0, theme: "dark", sound: false,
+  selectedMissionOption: null
+};
+
+let state = {...DEFAULT_STATE};
+let currentSongIdx = 0;
+let initialized = false;
+let ytPlayer = null;
+let ytReady = false;
+
+function save() { try { localStorage.setItem("lolaState", JSON.stringify(state)); } catch(e) {} }
+function load() {
+  try {
+    const s = localStorage.getItem("lolaState");
+    if (s) {
+      const parsed = JSON.parse(s);
+      state = {...DEFAULT_STATE, ...parsed};
+      ["bought","achievements","chat","calendarClaimed"].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
+    }
+  } catch(e) { state = {...DEFAULT_STATE}; }
+}
+function todayStr() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
+function dayOfYear() { const now = new Date(); const start = new Date(now.getFullYear(), 0, 0); return Math.max(0, Math.floor((now - start) / 86400000)); }
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._tid);
+  toast._tid = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function playSound() {
+  if (!state.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.frequency.value = 880; osc.connect(gain); gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch(e) {}
+}
+function addPoints(n) { state.points += n; save(); renderPoints(); toast("+" + n + " נקודות! ⭐"); playSound(); checkAchievements(); }
+function renderPoints() { const el = document.getElementById("pointsVal"); if (el) el.textContent = state.points; if (document.getElementById("shopList")) renderShop(); updateRank(); }
+function updateRank() {
+  const badge = document.getElementById("rankBadge"); if (!badge) return;
+  let rank = RANKS[0]; for (const r of RANKS) if (state.points >= r.min) rank = r;
+  badge.textContent = rank.name;
+}
+
+function checkPw() {
+  const v = document.getElementById("pw").value.trim().toLowerCase();
+  if (!v) {
+    document.getElementById("err").textContent = "חובה להקליד סיסמה 🔒";
+    return;
+  }
+  if (v === "lola2025") {
+    quickLogin('lola');
+  } else if (v === "haral2025") {
+    quickLogin('admin');
+  } else {
+    document.getElementById("err").textContent = "סיסמה שגויה 😢";
+    document.getElementById("lock").classList.add("shake");
+    setTimeout(() => document.getElementById("lock").classList.remove("shake"), 400);
+  }
+ 
+}
+document.getElementById("pw").addEventListener("keydown", e => { if (e.key === "Enter") checkPw(); });
+
+function quickLogin(who) {
+  document.getElementById("lock").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("err").textContent = "";
+  try { init(); } catch(e) { console.error("init error:", e); }
+  if (who === "admin") setTimeout(() => openAdminPanel(), 500);
+}
+
+function init() {
+  if (initialized) return; initialized = true;
+  load(); applyTheme(state.theme); handleDailyPoints(); renderPoints();
+  renderDate(); renderDays(); renderNote(); renderTimeBanner(); renderMission();
+  renderShop(); renderAchievements(); renderChat(); renderCalendar();
+  renderGallery(); renderExplain(); renderSlot(); renderStats(); renderGift();
+  updateDailyProgress(); updateTimer(); updateNowPlaying();
+  setInterval(renderTimeBanner, 60000); setInterval(updateTimer, 1000);
+  initYTPlayer();
+}
+
+function renderDate() {
+  const d = new Date();
+  const days = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+  const months = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+  const el = document.getElementById("dateText");
+  if (el) el.textContent = "יום " + days[d.getDay()] + ", " + d.getDate() + " ב" + months[d.getMonth()];
+}
+function renderDays() {
+  const now = new Date(); const diff = Math.floor((now - START_DATE) / 86400000);
+  const numEl = document.getElementById("daysNum"); if (numEl) numEl.textContent = diff;
+  const el = document.getElementById("streakText"); if (!el) return;
+  if (state.streak > 1) el.innerHTML = '<span class="streak-badge">🔥 ' + state.streak + ' ימים ברצף!</span>';
+  else el.innerHTML = '<span class="streak-badge">מתחילים היום! 💫</span>';
+}
+function renderNote() { if (!NOTES.length) return; const el = document.getElementById("dailyNote"); if (el) el.textContent = NOTES[dayOfYear() % NOTES.length]; }
+function renderTimeBanner() {
+  const h = new Date().getHours();
+  const isNight = h >= 20 || h < 1; const isMorning = h >= 8 && h < 16;
+  const img = document.getElementById("timeImg"); const title = document.getElementById("timeTitle"); const sub = document.getElementById("timeSub");
+  if (!img || !title || !sub) return;
+  if (isNight) { img.src = NIGHT_IMG; title.textContent = "🌙 לילה טוב"; sub.textContent = "חלמי מתוק, אני איתך 💙"; }
+  else if (isMorning) { img.src = MORNING_IMG; title.textContent = "🌅 בוקר טוב"; sub.textContent = "יום חדש, הזדמנות חדשה 💫"; }
+  else { img.src = MORNING_IMG; title.textContent = "☀️ יום טוב"; sub.textContent = "תהני מהרגע 💫"; }
+}
+function handleDailyPoints() {
+  const today = todayStr();
+  if (state.lastDaily !== today) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const yStr = y.getFullYear() + "-" + (y.getMonth()+1) + "-" + y.getDate();
+    state.streak = (state.lastDaily === yStr) ? state.streak + 1 : 1;
+    state.lastDaily = today;
+    state.puzzleSolved = false; state.missionSolved = false; state.slotSpun = false;
+    state.slotResult = null; state.dailyGiftClaimed = false; state.selectedMissionOption = null;
+    save(); addPoints(DAILY_POINTS); renderDays();
+  }
+  checkAchievements(); updateTodayStatus();
+}
+function updateTodayStatus() {
+  const el = document.getElementById("todayStatus"); if (!el) return;
+  el.innerHTML =
+    '<span class="' + (state.puzzleSolved ? 'done' : '') + '">' + (state.puzzleSolved ? '✅' : '🧩') + ' פאזל</span>' +
+    '<span class="' + (state.missionSolved ? 'done' : '') + '">' + (state.missionSolved ? '✅' : '🎯') + ' משימה</span>' +
+    '<span class="' + (state.slotSpun ? 'done' : '') + '">' + (state.slotSpun ? '✅' : '🎰') + ' מזל</span>';
+}
+function updateDailyProgress() {
+  const done = (state.puzzleSolved ? 1 : 0) + (state.missionSolved ? 1 : 0) + (state.slotSpun ? 1 : 0);
+  const bar = document.getElementById("dailyProgressBar"); const lbl = document.getElementById("dailyProgressLabel");
+  if (bar) bar.style.width = (done / 3 * 100) + "%";
+  if (lbl) lbl.textContent = done + "/3 משימות הושלמו";
+}
+function updateTimer() {
+  if (document.getElementById("app").classList.contains("hidden")) return;
+  const now = new Date(); const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1); tomorrow.setHours(0, 0, 0, 0);
+  const diff = tomorrow - now;
+  const h = Math.floor(diff / 3600000); const m = Math.floor((diff % 3600000) / 60000); const s = Math.floor((diff % 60000) / 1000);
+  const el = document.getElementById("timerValue");
+  if (el) el.textContent = String(h).padStart(2,'0') + ":" + String(m).padStart(2,'0') + ":" + String(s).padStart(2,'0');
+}
+function renderGift() {
+  const btn = document.getElementById("giftBtn"); const txt = document.getElementById("giftText");
+  if (!btn || !txt) return;
+  if (state.dailyGiftClaimed) { btn.disabled = true; txt.textContent = "✅ כבר פתחת את המתנה היום!"; }
+  else { btn.disabled = false; txt.textContent = "לחצי על המתנה וקבלי בונוס!"; }
+}
+function claimDailyGift() {
+  if (state.dailyGiftClaimed) return;
+  state.dailyGiftClaimed = true; state.totalGifts = (state.totalGifts || 0) + 1;
+  const bonus = 5 + Math.floor(Math.random() * 46);
+  state.points += bonus; save(); renderPoints(); renderGift(); launchConfetti();
+  toast("🎁 קיבלת " + bonus + " נקודות!"); checkAchievements();
+}
+
+function isHourInRange(h, start, end) { if (start < end) return h >= start && h < end; return h >= start || h < end; }
+function isLoveLetterOpen() { return isHourInRange(new Date().getHours(), LOVE_LETTER_HOURS.start, LOVE_LETTER_HOURS.end); }
+function isGoodnightOpen() { return isHourInRange(new Date().getHours(), GOODNIGHT_HOURS.start, GOODNIGHT_HOURS.end); }
+function showLoveLetter() {
+  const el = document.getElementById("loveLetter"); if (!el) return;
+  if (!isLoveLetterOpen()) {
+    el.classList.remove("hidden");
+    el.innerHTML = '<div class="letter-locked"><span class="lock-icon">🔒</span>המכתב נעול!<br>המכתב נפתח בין השעות <span class="time">8:00–24:00</span><br>בואי שוב בשעות האלה 💙</div>';
+    return;
+  }
+  if (el.querySelector(".letter-locked")) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  el.classList.toggle("hidden");
+  if (!el.classList.contains("hidden")) el.innerHTML = '<div class="love-letter-box"><span class="heart">💌</span>' + LOVE_LETTERS[dayOfYear() % LOVE_LETTERS.length] + '</div>';
+}
+function showGoodnight() {
+  const el = document.getElementById("goodnightLetter"); if (!el) return;
+  if (!isGoodnightOpen()) {
+    el.classList.remove("hidden");
+    el.innerHTML = '<div class="letter-locked"><span class="lock-icon">🔒</span>המכתב נעול!<br>המכתב נפתח בין השעות <span class="time">20:00–1:00</span><br>בואי שוב בשעות האלה 🌙</div>';
+    return;
+  }
+  if (el.querySelector(".letter-locked")) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  el.classList.toggle("hidden");
+  if (!el.classList.contains("hidden")) el.innerHTML = '<div class="letter">' + GOODNIGHT_LETTERS[dayOfYear() % GOODNIGHT_LETTERS.length] + '</div>';
+}
+
+// ── Music ──
+function initYTPlayer() {
+  if (ytPlayer) return;
+  if (window.YT && window.YT.Player) createYTPlayer();
+  else {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = createYTPlayer;
+  }
+}
+function createYTPlayer() {
+  if (ytPlayer) return;
+  ytPlayer = new YT.Player("ytPlayer", {
+    height: "0", width: "0", videoId: SONGS[currentSongIdx].id,
+    playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: SONGS[currentSongIdx].id, playsinline: 1, modestbranding: 1, rel: 0 },
+    events: {
+      onReady: () => { ytReady = true; updateNowPlaying(); },
+      onStateChange: (e) => {
+        const b = document.getElementById("musicBtn"); if (!b) return;
+        if (e.data === YT.PlayerState.PLAYING) b.textContent = "⏸️ PAUSE";
+        else if (e.data === YT.PlayerState.PAUSED) b.textContent = "▶️ PLAY";
+      },
+      onError: () => nextSong()
+    }
+  });
+}
+function updateNowPlaying() { const el = document.getElementById("nowPlaying"); if (!el || !SONGS.length) return; el.textContent = "🎵 " + SONGS[currentSongIdx].title; }
+function toggleMusic() {
+  const b = document.getElementById("musicBtn"); if (!b || !SONGS.length) return;
+  if (!ytReady || !ytPlayer) { toast("⏳ טוען נגן... נסי שוב בעוד רגע"); return; }
+  if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) { ytPlayer.pauseVideo(); b.textContent = "▶️ PLAY"; }
+  else { ytPlayer.playVideo(); b.textContent = "⏸️ PAUSE"; }
+  updateNowPlaying();
+}
+function nextSong() {
+  if (!SONGS.length) return;
+  currentSongIdx = (currentSongIdx + 1) % SONGS.length;
+  if (ytReady && ytPlayer && ytPlayer.loadVideoById) { ytPlayer.loadVideoById(SONGS[currentSongIdx].id); ytPlayer.playVideo(); }
+  const b = document.getElementById("musicBtn"); if (b) b.textContent = "⏸️ PAUSE";
+  updateNowPlaying();
+}
+
+function launchConfetti() {
+  if (!document.body) return;
+  const colors = ["#ff6eb4", "#8ac4ff", "#c48aff", "#ffb84d", "#6bff9e", "#ff6b6b"];
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti"; c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = (Math.random() * 0.5) + "s";
+    c.style.width = (6 + Math.random() * 8) + "px"; c.style.height = (6 + Math.random() * 8) + "px";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3000);
+  }
+}
+
+// ── Puzzle ──
+let puzzleImg = IMAGES[0];
+let puzzleOrder = [0,1,2,3,4,5,6,7,8];
+let puzzleSelected = null;
+let puzzleImgLoaded = false;
+
+function isImageUsable(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img.naturalWidth >= 200 && img.naturalHeight >= 200);
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+}
+async function findNextUsableImage(startIdx) {
+  for (let i = 0; i < IMAGES.length; i++) {
+    const idx = (startIdx + i) % IMAGES.length;
+    if (await isImageUsable(IMAGES[idx])) return IMAGES[idx];
+  }
+  return null;
+}
+async function initPuzzle() {
+  if (!IMAGES.length) return;
+  const msg = document.getElementById("puzzleMsg"); const btn = document.getElementById("checkBtn");
+  if (!msg || !btn) return;
+  if (state.puzzleSolved) { msg.textContent = "✅ כבר פתרת היום!"; msg.style.color = "#6bff9e"; btn.disabled = true; return; }
+  btn.disabled = false; msg.textContent = "⏳ טוען תמונה..."; msg.style.color = "#8a9abf";
+  const startIdx = dayOfYear() % IMAGES.length;
+  const found = await findNextUsableImage(startIdx);
+  if (!found) { msg.textContent = "⚠️ אין תמונה מתאימה לפאזל כרגע"; msg.style.color = "#ffb84d"; return; }
+  puzzleImg = found; puzzleImgLoaded = true; msg.textContent = ""; shufflePuzzle();
+}
+function shufflePuzzle() {
+  if (state.puzzleSolved) return;
+  puzzleOrder = [0,1,2,3,4,5,6,7,8];
+  for (let i = puzzleOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [puzzleOrder[i], puzzleOrder[j]] = [puzzleOrder[j], puzzleOrder[i]];
+  }
+  puzzleSelected = null; renderPuzzle();
+}
+function renderPuzzle() {
+  const grid = document.getElementById("puzzleGrid"); if (!grid) return;
+  grid.innerHTML = ""; if (!puzzleImgLoaded) return;
+  puzzleOrder.forEach((val, idx) => {
+    const t = document.createElement("div");
+    t.className = "puzzle-tile" + (puzzleSelected === idx ? " selected" : "");
+    const r = Math.floor(val/3), c = val%3;
+    t.style.backgroundImage = `url(${puzzleImg})`;
+    t.style.backgroundPosition = `${c*50}% ${r*50}%`;
+    t.style.backgroundSize = "300% 300%";
+    t.onclick = () => selectTile(idx);
+    grid.appendChild(t);
+  });
+}
+function selectTile(idx) {
+  if (state.puzzleSolved || !puzzleImgLoaded) return;
+  if (puzzleSelected === null) puzzleSelected = idx;
+  else if (puzzleSelected === idx) puzzleSelected = null;
+  else { [puzzleOrder[puzzleSelected], puzzleOrder[idx]] = [puzzleOrder[idx], puzzleOrder[puzzleSelected]]; puzzleSelected = null; }
+  renderPuzzle();
+}
+function checkPuzzle() {
+  const msg = document.getElementById("puzzleMsg"); if (!msg || !puzzleImgLoaded) return;
+  if (puzzleOrder.every((v,i) => v === i)) {
+    msg.textContent = "🎉 אלוף! פתרת!"; msg.style.color = "#6bff9e";
+    if (!state.puzzleSolved) {
+      state.puzzleSolved = true; state.totalPuzzles++; save(); addPoints(20);
+      updateTodayStatus(); updateDailyProgress(); checkAchievements(); launchConfetti();
+    }
+  } else { msg.textContent = "עוד לא... נסי שוב 💪"; msg.style.color = "#ffb84d"; }
+}
+
+// ── Mission ──
+function renderMission() {
+  if (!MISSIONS.length) return;
+  const m = MISSIONS[dayOfYear() % MISSIONS.length];
+  const typeEl = document.getElementById("missionType"); const textEl = document.getElementById("missionText");
+  const wrap = document.getElementById("missionAnswerWrap");
+  if (!typeEl || !textEl || !wrap) return;
+  typeEl.textContent = m.type; textEl.textContent = m.q;
+  if (m.options && m.options.length) {
+    wrap.innerHTML = '<div class="mission-options">' + m.options.map(opt =>
+      '<button class="mission-option" onclick="selectMissionOption(\'' + opt.replace(/'/g, "\\'") + '\', this)">' + opt + '</button>'
+    ).join("") + '</div>';
+    if (state.selectedMissionOption) document.querySelectorAll(".mission-option").forEach(b => { if (b.textContent === state.selectedMissionOption) b.classList.add("selected"); });
+  } else if (m.wordBank && m.wordBank.length) {
+    wrap.innerHTML = '<div class="mission-options">' + m.wordBank.map(opt =>
+      '<button class="mission-option" onclick="selectWordBank(\'' + opt.replace(/'/g, "\\'") + '\', this)">' + opt + '</button>'
+    ).join("") + '</div>';
+  } else if (m.a === null) {
+    wrap.innerHTML = '<button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="completeMission()">✅ סיימתי!</button>';
+  } else {
+    wrap.innerHTML = '<input id="missionAnswer" type="text" placeholder="התשובה שלך..." autocomplete="off"><button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="submitMission()">שליחה</button>';
+  }
+  const msgEl = document.getElementById("missionMsg"); if (!msgEl) return;
+  if (state.missionSolved) { msgEl.textContent = "✅ כבר פתרת היום!"; msgEl.style.color = "#6bff9e"; wrap.style.display = "none"; }
+  else { wrap.style.display = "block"; msgEl.textContent = ""; }
+}
+function selectMissionOption(option, btn) {
+  if (state.missionSolved) return;
+  document.querySelectorAll(".mission-option").forEach(b => b.classList.remove("selected"));
+  if (btn) btn.classList.add("selected");
+  state.selectedMissionOption = option;
+  const m = MISSIONS[dayOfYear() % MISSIONS.length];
+  const msg = document.getElementById("missionMsg");
+  const v = option.trim().toLowerCase();
+  if (m.a && m.a.some(a => v.includes(a.toLowerCase()))) completeMission();
+  else {
+    if (msg) { msg.textContent = "עוד לא... נסי שוב 💪"; msg.style.color = "#ffb84d"; }
+    setTimeout(() => { document.querySelectorAll(".mission-option").forEach(b => b.classList.remove("selected")); state.selectedMissionOption = null; }, 600);
+  }
+}
+function selectWordBank(option, btn) {
+  if (state.missionSolved) return;
+  document.querySelectorAll(".mission-option").forEach(b => b.classList.remove("selected"));
+  if (btn) btn.classList.add("selected");
+  state.selectedMissionOption = option;
+  const msg = document.getElementById("missionMsg");
+  if (msg) { msg.textContent = "✨ בחרת: " + option; msg.style.color = "#6bff9e"; }
+  setTimeout(() => completeMission(), 600);
+}
+function submitMission() {
+  if (!MISSIONS.length) return;
+  const m = MISSIONS[dayOfYear() % MISSIONS.length];
+  const input = document.getElementById("missionAnswer"); const msg = document.getElementById("missionMsg");
+  if (!input || !msg) return;
+  const v = input.value.trim().toLowerCase();
+  if (!v) { msg.textContent = "כתבי תשובה 😊"; msg.style.color = "#ffb84d"; return; }
+  if (m.a && m.a.some(a => v.includes(a.toLowerCase()))) completeMission();
+  else { msg.textContent = "עוד לא... נסי שוב 💪"; msg.style.color = "#ffb84d"; }
+}
+function completeMission() {
+  if (state.missionSolved) return;
+  state.missionSolved = true; state.totalMissions++; state.selectedMissionOption = null;
+  save(); addPoints(20); updateTodayStatus(); updateDailyProgress(); checkAchievements();
+  const msg = document.getElementById("missionMsg"); const wrap = document.getElementById("missionAnswerWrap");
+  if (msg) { msg.textContent = "🎉 מעולה! +20"; msg.style.color = "#6bff9e"; }
+  if (wrap) wrap.style.display = "none";
+  launchConfetti();
+}
+
+// ── Slot ──
+function renderSlot() {
+  const grid = document.getElementById("slotGrid"); const btn = document.getElementById("slotBtn"); const msg = document.getElementById("slotMsg");
+  if (!grid || grid.children.length < 3 || !btn || !msg) return;
+  if (state.slotSpun) {
+    btn.disabled = true;
+    if (state.slotResult) for (let i = 0; i < 3; i++) { grid.children[i].textContent = state.slotResult[i]; if (state.slotResult[0] === state.slotResult[1] && state.slotResult[1] === state.slotResult[2]) grid.children[i].classList.add("win"); }
+    msg.textContent = "✅ כבר סובבת היום!"; msg.style.color = "#6bff9e";
+  } else {
+    btn.disabled = false;
+    for (let i = 0; i < 3; i++) { grid.children[i].textContent = "❓"; grid.children[i].classList.remove("win"); }
+    msg.textContent = "";
+  }
+}
+function spinSlot() {
+  if (state.slotSpun) return;
+  state.slotSpun = true; save(); updateTodayStatus(); updateDailyProgress();
+  const icons = ["🍀","💎","⭐","🎁","🍒","🔔"];
+  const grid = document.getElementById("slotGrid"); const btn = document.getElementById("slotBtn");
+  if (!grid || grid.children.length < 3 || !btn) return;
+  btn.disabled = true; let spins = 0;
+  const intv = setInterval(() => {
+    grid.children[0].textContent = icons[Math.floor(Math.random()*icons.length)];
+    grid.children[1].textContent = icons[Math.floor(Math.random()*icons.length)];
+    grid.children[2].textContent = icons[Math.floor(Math.random()*icons.length)];
+    spins++;
+    if (spins > 10) {
+      clearInterval(intv);
+      const a = icons[Math.floor(Math.random()*icons.length)]; const b = icons[Math.floor(Math.random()*icons.length)]; const c = icons[Math.floor(Math.random()*icons.length)];
+      grid.children[0].textContent = a; grid.children[1].textContent = b; grid.children[2].textContent = c;
+      state.slotResult = [a, b, c]; let win = 10;
+      if (a === b && b === c) { win = 100; grid.children[0].classList.add("win"); grid.children[1].classList.add("win"); grid.children[2].classList.add("win"); launchConfetti(); }
+      else if (a === b || b === c || a === c) win = 30;
+      addPoints(win); save();
+      const msgEl = document.getElementById("slotMsg");
+      if (msgEl) { msgEl.textContent = "🎉 זכית ב-" + win + " נקודות!"; msgEl.style.color = "#6bff9e"; }
+    }
+  }, 80);
+}
+
+// ── Shop ──
+function renderShop() {
+  const list = document.getElementById("shopList"); if (!list) return;
+  list.innerHTML = "";
+  SHOP.forEach(item => {
+    const bought = state.bought.includes(item.id);
+    const div = document.createElement("div");
+    div.className = "shop-item" + (bought ? " bought" : "");
+    div.innerHTML = `<div class="info"><div class="name">${item.name}</div><div class="price">${item.price} נק'</div></div>${bought ? '<div class="owned">✅ נקנה</div>' : `<button class="buy" onclick="buyItem('${item.id}')" ${state.points < item.price ? 'disabled' : ''}>קני</button>`}`;
+    list.appendChild(div);
+  });
+}
+function buyItem(id) {
+  const item = SHOP.find(i => i.id === id);
+  if (!item || state.points < item.price || state.bought.includes(id)) return;
+  state.points -= item.price; state.bought.push(id); state.totalBought++;
+  save(); renderPoints(); renderShop(); checkAchievements();
+  toast("🎉 קנית: " + item.name); launchConfetti();
+}
+
+// ── Achievements ──
+function renderAchievements() {
+  const list = document.getElementById("achievementsList"); if (!list) return;
+  list.innerHTML = "";
+  ACHIEVEMENTS.forEach(a => {
+    const unlocked = state.achievements.includes(a.id);
+    list.innerHTML += `<div class="achievement ${unlocked ? 'unlocked' : ''}"><div class="icon">${a.icon}</div><div class="text"><div class="title">${a.title}</div><div class="desc">${a.desc}</div></div><div class="check">${unlocked ? '✅' : '🔒'}</div></div>`;
+  });
+}
+function checkAchievements() {
+  let changed = false;
+  const unlock = (id) => { if (!state.achievements.includes(id)) { state.achievements.push(id); toast("🏆 הישג חדש!"); changed = true; } };
+  if (state.lastDaily) unlock("first_login");
+  if (state.streak >= 3) unlock("streak_3");
+  if (state.streak >= 7) unlock("streak_7");
+  if (state.streak >= 30) unlock("streak_30");
+  if (state.totalPuzzles >= 5) unlock("puzzle_5");
+  if (state.totalPuzzles >= 10) unlock("puzzle_10");
+  if (state.totalMissions >= 5) unlock("mission_5");
+  if (state.totalMissions >= 10) unlock("mission_10");
+  if (state.totalBought >= 1) unlock("shop_first");
+  if (state.totalBought >= 5) unlock("shop_5");
+  if (state.points >= 1000) unlock("points_1000");
+  if (state.points >= 5000) unlock("points_5000");
+  if (changed) { save(); renderAchievements(); }
+}
+
+// ── Chat ──
+function renderChat() {
+  const box = document.getElementById("chatBox"); if (!box) return;
+  box.innerHTML = ""; if (!Array.isArray(state.chat)) state.chat = [];
+  state.chat.forEach(m => {
+    const div = document.createElement("div");
+    div.className = "chat-msg " + (m.from === 'me' ? 'me' : 'her');
+    div.textContent = m.text; box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+function sendChat() {
+  const input = document.getElementById("chatInput"); const btn = document.getElementById("chatSendBtn");
+  if (!input || !btn || btn.disabled) return;
+  const v = input.value.trim(); if (!v) return;
+  if (!Array.isArray(state.chat)) state.chat = [];
+  state.chat.push({from: "me", text: v}); input.value = ""; btn.disabled = true;
+  save(); renderChat();
+  setTimeout(() => {
+    const smartReplies = [
+      { match: /אוהב|אוהבת|love/i, reply: "גם אני אוהב אותך יותר 💙" },
+      { match: /יפה|מהממת|מושלמת/i, reply: "את הכי יפה בעולם 💫" },
+      { match: /בוקר|morning/i, reply: "בוקר טוב נסיכה! ☀️" },
+      { match: /לילה|night/i, reply: "לילה טוב מתוקה 🌙" },
+      { match: /מתגעגע|געגוע/i, reply: "גם אני מתגעגע אלייך 💙" },
+      { match: /מצחיק|חחח|😂|🤣/i, reply: "חחחח את משוגעת 😂" },
+      { match: /תודה|thanks/i, reply: "בכיף ילדה 💫" },
+      { match: /.*/, reply: "וואלה מגניב! 💙" }
+    ];
+    let reply = "וואלה מגניב! 💙";
+    for (const r of smartReplies) { if (r.match.test(v)) { reply = r.reply; break; } }
+    state.chat.push({from: "her", text: reply}); save(); renderChat(); btn.disabled = false;
+  }, 1000);
+}
+const chatInputEl = document.getElementById("chatInput");
+if (chatInputEl) chatInputEl.addEventListener("keydown", e => { if (e.key === "Enter" && !document.getElementById("chatSendBtn").disabled) sendChat(); });
+
+// ── Calendar ──
+function renderCalendar() {
+  const list = document.getElementById("calendarList"); if (!list) return;
+  list.innerHTML = "";
+  const months = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+  const now = new Date(); const currentYear = now.getFullYear(); const currentMonth = now.getMonth();
+  const anniversaryYear = 2025; const anniversaryMonth = 2;
+  const birthdays = [
+    { name: "🎂 יום ההולדת של הראל", date: "07.04.2009", month: 3 },
+    { name: "🎂 יום ההולדת של לולה", date: "12.05.2010", month: 4 }
+  ];
+  const yearsTogether = currentYear - anniversaryYear;
+  list.innerHTML += `<div class="calendar-item anniversary"><div><div class="month">💙 יום השנה שלנו</div><div class="calendar-event">הכרנו ב-2.3.2025 — ${yearsTogether} שנים ביחד!</div></div><div class="reward">${yearsTogether} 🎉</div></div>`;
+  birthdays.forEach(b => {
+    list.innerHTML += `<div class="calendar-item bday"><div><div class="month">${b.name}</div><div class="calendar-event">${b.date}</div></div><div class="reward">🎈</div></div>`;
+  });
+  for (let m = 0; m < 12; m++) {
+    const monthName = months[m] + " " + currentYear;
+    const key = currentYear + "-" + m;
+    const claimed = state.calendarClaimed.includes(key);
+    const isCurrent = (m === currentMonth);
+    const isAnniversary = (m === anniversaryMonth);
+    const events = MONTH_EVENTS[m] || [];
+    const eventsHtml = events.map(e => `<div class="calendar-event">${e}</div>`).join("");
+    let cls = "calendar-item";
+    if (isCurrent) cls += " current";
+    if (isAnniversary) cls += " anniversary";
+    if (claimed) list.innerHTML += `<div class="${cls}"><div><div class="month">${monthName}</div>${eventsHtml}</div><div class="reward">✅ נאסף</div></div>`;
+    else if (isCurrent || m < currentMonth) list.innerHTML += `<div class="${cls}"><div><div class="month">${monthName}</div>${eventsHtml}</div><button class="claim-btn" onclick="claimMonth(this,'${key}')">💰 אסוף 100</button></div>`;
+    else list.innerHTML += `<div class="${cls}"><div><div class="month">${monthName}</div>${eventsHtml}</div><div class="reward">🔒 בקרוב</div></div>`;
+  }
+}
+function claimMonth(btn, key) {
+  if (!btn || state.calendarClaimed.includes(key) || btn.disabled) return;
+  btn.disabled = true; state.calendarClaimed.push(key); save(); addPoints(100); renderCalendar(); launchConfetti();
+}
+
+// ── Gallery ──
+function renderGallery() {
+  const grid = document.getElementById("galleryGrid"); if (!grid) return;
+  grid.innerHTML = "";
+  IMAGES.forEach(src => {
+    const img = document.createElement("img");
+    img.src = src; img.loading = "lazy";
+    img.onerror = () => { img.style.display = "none"; };
+    img.onclick = () => window.open(src, "_blank");
+    grid.appendChild(img);
+  });
+}
+
+// ── Stats ──
+function renderStats() {
+  const grid = document.getElementById("statsGrid"); if (!grid) return;
+  const stats = [
+    { num: state.points, lbl: "נקודות" }, { num: state.totalPuzzles || 0, lbl: "פאזלים" },
+    { num: state.totalMissions || 0, lbl: "משימות" }, { num: state.totalBought || 0, lbl: "קניות" },
+    { num: state.totalGifts || 0, lbl: "מתנות" }, { num: state.achievements.length, lbl: "הישגים" },
+    { num: state.streak || 0, lbl: "ימים ברצף" }, { num: state.chat.length, lbl: "הודעות" }
+  ];
+  grid.innerHTML = stats.map(s => `<div class="stat-item"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`).join("");
+}
+function showStats() {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  const statsTab = document.querySelector('.tab[data-tab="stats"]'); if (statsTab) statsTab.classList.add("active");
+  ["home","puzzle","mission","slot","shop","achievements","chat","calendar","gallery","stats","settings","explain"].forEach(t => {
+    const el = document.getElementById("tab-" + t); if (el) el.classList.toggle("hidden", t !== "stats");
+  });
+  renderStats();
+}
+
+// ── Settings ──
+function applyTheme(theme) {
+  document.body.classList.remove("theme-blue", "theme-purple");
+  if (theme === "blue") document.body.classList.add("theme-blue");
+  else if (theme === "purple") document.body.classList.add("theme-purple");
+  ["dark","blue","purple"].forEach(t => {
+    const el = document.getElementById("theme" + t.charAt(0).toUpperCase() + t.slice(1));
+    if (el) el.classList.toggle("active", t === theme);
+  });
+}
+function setTheme(theme) { state.theme = theme; save(); applyTheme(theme); toast("🎨 ערכת נושא שונתה!"); }
+function exportData() {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "lola-backup-" + todayStr() + ".json"; a.click();
+  URL.revokeObjectURL(url); toast("📤 גיבוי הורד!");
+}
+function importData() {
+  const file = document.getElementById("importFile"); if (!file) return;
+  file.click();
+  file.onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        state = {...DEFAULT_STATE, ...parsed}; save();
+        toast("📥 גיבוי נטען! מרענן..."); setTimeout(() => location.reload(), 1500);
+      } catch(err) { toast("❌ קובץ לא תקין"); }
+    };
+    reader.readAsText(f);
+  };
+}
+function toggleSound() {
+  state.sound = !state.sound; save();
+  const btn = document.getElementById("soundBtn");
+  if (btn) btn.textContent = state.sound ? "🔊 צלילים פועלים" : "🔇 צלילים כבויים";
+  if (state.sound) playSound();
+}
+
+// ── Explain ──
+function renderExplain() {
+  const el = document.getElementById("explainText"); if (!el) return;
+  el.innerHTML = `
+    <b>מה יש פה באתר?</b><br><br>
+    🌅 <b>בוקר/לילה:</b> בין 8:00 ל-16:00 — תמונת בוקר. בין 20:00 ל-1:00 — תמונת לילה.<br><br>
+    🧩 <b>פאזל יומי:</b> כל יום פאזל חדש. פותרת — 20 נקודות!<br><br>
+    🎯 <b>משימה יומית:</b> חידה עם אפשרויות או מטלה עם אוצר מילים. פותרת — 20 נקודות!<br><br>
+    🎰 <b>מכונת מזל:</b> סיבוב אחד ביום — זוכים בעוד נקודות!<br><br>
+    🎁 <b>פרס הפתעה:</b> פעם ביום — בונוס אקראי!<br><br>
+    🛍️ <b>חנות:</b> צוברת נקודות וקונה הטבות אמיתיות ממני.<br><br>
+    🏆 <b>הישגים:</b> תגים שנפתחים כשעושים דברים.<br><br>
+    💬 <b>צ'אט:</b> כותבת לי הודעה וזה נשמר.<br><br>
+    📅 <b>לוח שנה:</b> 12 חודשים עם אירועים, ימי הולדת, יום השנה ופרס חודשי!<br><br>
+    📸 <b>גלריה:</b> כל התמונות שלנו במקום אחד.<br><br>
+    📊 <b>סטטיסטיקות:</b> כל המספרים על המסע שלנו.<br><br>
+    ⚙️ <b>הגדרות:</b> ערכת נושא, גיבוי, צלילים.<br><br>
+    💌 <b>מכתבים:</b> מכתב אהבה נפתח 8:00–24:00. מכתב לילה טוב נפתח 20:00–1:00.<br><br>
+    🎵 <b>מוזיקה:</b> שירים יפים דרך YouTube — Perfect, All of Me, A Thousand Years ועוד!<br><br>
+    <b>סיסמה:</b> lola2025 💙
+  `;
+}
+
+// ── Admin Panel (הראל) ──
+function openAdminPanel() {
+  const panel = document.getElementById("adminPanel"); if (!panel) return;
+  panel.classList.remove("hidden"); renderAdminPanel();
+}
+function closeAdminPanel() {
+  const panel = document.getElementById("adminPanel"); if (panel) panel.classList.add("hidden");
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  const homeTab = document.querySelector('.tab[data-tab="home"]'); if (homeTab) homeTab.classList.add("active");
+  ["home","puzzle","mission","slot","shop","achievements","chat","calendar","gallery","stats","settings","explain"].forEach(t => {
+    const el = document.getElementById("tab-" + t); if (el) el.classList.toggle("hidden", t !== "home");
+  });
+}
+function renderAdminPanel() {
+  const progEl = document.getElementById("adminProgress"); const statsEl = document.getElementById("adminStats");
+  if (!progEl || !statsEl) return;
+  const dailyDone = (state.puzzleSolved ? 1 : 0) + (state.missionSolved ? 1 : 0) + (state.slotSpun ? 1 : 0);
+  const dailyPct = Math.round(dailyDone / 3 * 100);
+  const totalPct = Math.min(100, Math.round(state.points / 5000 * 100));
+  progEl.innerHTML = `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+        <span>התקדמות יומית</span><span>${dailyDone}/3 (${dailyPct}%)</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${dailyPct}%;"></div></div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+        <span>התקדמות כללית (עד 5000 נק')</span><span>${totalPct}%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${totalPct}%; background:linear-gradient(90deg, var(--gold), #ff8a4d);"></div></div>
+    </div>
+    <div style="font-size:13px; color:#8a9abf; text-align:center;">
+      🔥 רצף: ${state.streak || 0} ימים · 🏆 הישגים: ${state.achievements.length}/${ACHIEVEMENTS.length}
+    </div>
+  `;
+  statsEl.innerHTML = `
+    <div class="stat-item"><div class="num">${state.points}</div><div class="lbl">נקודות</div></div>
+    <div class="stat-item"><div class="num">${state.totalPuzzles || 0}</div><div class="lbl">פאזלים</div></div>
+    <div class="stat-item"><div class="num">${state.totalMissions || 0}</div><div class="lbl">משימות</div></div>
+    <div class="stat-item"><div class="num">${state.totalBought || 0}</div><div class="lbl">קניות</div></div>
+    <div class="stat-item"><div class="num">${state.totalGifts || 0}</div><div class="lbl">מתנות</div></div>
+    <div class="stat-item"><div class="num">${state.chat.length}</div><div class="lbl">הודעות</div></div>
+  `;
+}
+function adminGivePoints() {
+  const input = document.getElementById("adminPointsInput"); if (!input) return;
+  const n = parseInt(input.value, 10);
+  if (!n || n <= 0) { toast("הכנס מספר חיובי"); return; }
+  addPoints(n); input.value = ""; renderAdminPanel();
+}
+function adminResetDay() {
+  state.puzzleSolved = false; state.missionSolved = false; state.slotSpun = false;
+  state.slotResult = null; state.dailyGiftClaimed = false; state.selectedMissionOption = null;
+  save();
+  renderSlot(); renderGift(); updateTodayStatus(); updateDailyProgress(); renderMission();
+  if (puzzleImgLoaded) { puzzleImgLoaded = false; initPuzzle(); }
+  toast("♻️ היום אופס!"); renderAdminPanel();
+}
+function adminResetAll() {
+  if (!confirm("בטוח? כל הנתונים יימחקו!")) return;
+  localStorage.removeItem("lolaState");
+  location.reload();
+}
+
+// ── Tabs ──
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    ["home","puzzle","mission","slot","shop","achievements","chat","calendar","gallery","stats","settings","explain"].forEach(t => {
+      const el = document.getElementById("tab-" + t); if (el) el.classList.toggle("hidden", t !== tab.dataset.tab);
+    });
+    if (tab.dataset.tab === "puzzle") initPuzzle();
+    if (tab.dataset.tab === "stats") renderStats();
+  };
+});
+</script>
+</body>
+</html>
