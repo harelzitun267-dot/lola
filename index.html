@@ -26,44 +26,35 @@
     min-height: 100vh; 
     padding: 16px; 
     overflow-x: hidden; 
-    animation: bgFloat 20s ease-in-out infinite;
     transition: background 0.5s;
-  }
-  @keyframes bgFloat {
-    0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%, 0% 0%; }
-    50% { background-position: 10% 10%, 90% 90%, 40% 60%, 0% 0%; }
   }
   .hidden { display: none !important; }
   
   #lock { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh; text-align: center; gap: 20px; }
-  #lock h1 { font-size: 42px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, var(--pink), var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  #lock h1 { font-size: 42px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, var(--pink), var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   #lock input { width: 240px; padding: 14px 18px; border-radius: 14px; border: 2px solid #3a4a7a; background: rgba(10,15,31,0.8); color: #fff; font-size: 16px; text-align: center; font-family: inherit; outline: none; transition: border 0.3s; }
   #lock input:focus { border-color: var(--blue); }
   #lock button { padding: 14px 36px; border-radius: 14px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 16px; font-weight: 700; font-family: inherit; box-shadow: 0 6px 24px rgba(255,110,180,0.4); transition: transform 0.15s; }
   #lock button:active { transform: scale(0.95); }
-  #lock .err { color: #ff6b6b; font-size: 14px; min-height: 18px; }
+  #lock .err { color: #ff6b6b; font-size: 14px; min-height: 18px; font-weight: 700; }
   #lock .hint { color: #6a7aa0; font-size: 13px; }
   
   header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .greet h2 { font-size: 22px; font-weight: 800; }
   .greet p { font-size: 13px; color: #8a9abf; margin-top: 2px; }
-  .points-badge { background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 900; font-size: 18px; padding: 10px 18px; border-radius: 16px; display: flex; align-items: center; gap: 6px; animation: bounceIn 0.5s; box-shadow: 0 4px 18px rgba(255,184,77,0.4); cursor: pointer; }
-  @keyframes bounceIn { 0% { transform: scale(0); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+  .points-badge { background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 900; font-size: 18px; padding: 10px 18px; border-radius: 16px; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 18px rgba(255,184,77,0.4); cursor: pointer; }
   .points-badge small { font-size: 11px; font-weight: 700; opacity: 0.7; }
   
   .rank-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, var(--purple), var(--blue)); color: #fff; font-weight: 900; font-size: 11px; margin-top: 4px; }
   
-  .time-banner { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 14px 18px; margin-bottom: 14px; backdrop-filter: blur(10px); transition: transform 0.3s; }
+  .time-banner { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 14px 18px; margin-bottom: 14px; transition: transform 0.3s; }
   .time-banner:hover { transform: translateY(-2px); }
-  .time-banner img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); transition: transform 0.3s; }
-  .time-banner:hover img { transform: scale(1.05); }
+  .time-banner img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); }
   .time-banner .txt { flex: 1; }
   .time-banner .title { font-size: 15px; font-weight: 800; }
   .time-banner .sub { font-size: 12px; color: #8a9abf; margin-top: 2px; }
   
-  .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 18px; margin-bottom: 14px; backdrop-filter: blur(10px); transition: transform 0.2s, box-shadow 0.2s; animation: cardIn 0.4s ease; }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 18px; margin-bottom: 14px; transition: transform 0.2s, box-shadow 0.2s; }
   .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
   .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
   .card p { font-size: 14px; line-height: 1.6; color: #d0d8f0; }
@@ -74,7 +65,6 @@
   .days { text-align: center; padding: 24px 18px; background: linear-gradient(135deg, rgba(138,196,255,0.12), rgba(196,138,255,0.12)); border: 1px solid rgba(138,196,255,0.25); }
   .days .num { font-size: 48px; font-weight: 900; background: linear-gradient(90deg, var(--pink), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .days .lbl { font-size: 14px; color: #8a9abf; margin-top: 4px; }
-  .streak { font-size: 13px; color: var(--green); font-weight: 700; margin-top: 6px; }
   .streak-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 900; font-size: 12px; margin-top: 6px; }
   
   .progress-wrap { width: 100%; height: 12px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; margin-top: 8px; }
@@ -87,54 +77,40 @@
   .puzzle-tile.selected { border-color: var(--pink); transform: scale(0.94); }
   .puzzle-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   
-  .btn { padding: 12px 20px; border-radius: 14px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; transition: transform 0.15s, box-shadow 0.15s; }
+  .btn { padding: 12px 20px; border-radius: 14px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; transition: transform 0.15s; }
   .btn:active { transform: scale(0.95); }
-  .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; box-shadow: 0 4px 18px rgba(255,110,180,0.4); }
-  .btn-primary:hover { box-shadow: 0 6px 24px rgba(255,110,180,0.6); }
-  .btn-green { background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; box-shadow: 0 4px 18px rgba(77,217,122,0.4); }
-  .btn-green:hover { box-shadow: 0 6px 24px rgba(77,217,122,0.6); }
+  .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
+  .btn-green { background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; }
   .btn-ghost { background: rgba(255,255,255,0.08); color: #d0d8f0; border: 1px solid rgba(255,255,255,0.15); }
-  .btn-ghost:hover { background: rgba(255,255,255,0.15); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   
   .mission-box { text-align: center; padding: 8px 0; }
   .mission-type { font-size: 12px; color: var(--pink); font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
   .mission-text { font-size: 16px; font-weight: 700; line-height: 1.5; }
-  .mission input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 2px solid #3a4a7a; background: rgba(10,15,31,0.8); color: #fff; font-size: 15px; font-family: inherit; margin-top: 12px; outline: none; text-align: center; }
-  .mission input:focus { border-color: var(--blue); }
   .mission .msg { font-size: 13px; margin-top: 8px; min-height: 18px; }
-  
   .mission-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
   .mission-option { padding: 10px 16px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #d0d8f0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-  .mission-option:hover { background: rgba(255,255,255,0.12); border-color: var(--blue); }
-  .mission-option.selected { background: linear-gradient(135deg, var(--pink), var(--purple)); border-color: var(--pink); color: #fff; transform: scale(1.05); }
+  .mission-option.selected { background: linear-gradient(135deg, var(--pink), var(--purple)); border-color: var(--pink); color: #fff; }
   
-  .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s; }
-  .shop-item:hover { transform: translateX(-4px); background: rgba(255,255,255,0.08); }
+  .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
   .shop-item .info { flex: 1; }
   .shop-item .name { font-size: 14px; font-weight: 700; }
   .shop-item .price { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 2px; }
   .shop-item.bought { opacity: 0.5; }
-  .shop-item .buy { padding: 8px 16px; border-radius: 10px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 800; font-size: 13px; font-family: inherit; transition: transform 0.15s; }
-  .shop-item .buy:active { transform: scale(0.95); }
+  .shop-item .buy { padding: 8px 16px; border-radius: 10px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--gold), #ff8a4d); color: #2a1a00; font-weight: 800; font-size: 13px; font-family: inherit; }
   .shop-item .buy:disabled { opacity: 0.4; cursor: not-allowed; }
   .shop-item .owned { font-size: 12px; color: var(--green); font-weight: 700; }
   
-  .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-  .tabs::-webkit-scrollbar { height: 4px; }
-  .tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
   .tab { padding: 10px 18px; border-radius: 12px; border: none; cursor: pointer; background: rgba(255,255,255,0.06); color: #8a9abf; font-family: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; transition: all 0.2s; }
-  .tab:hover { background: rgba(255,255,255,0.12); }
-  .tab.active { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; box-shadow: 0 4px 14px rgba(255,110,180,0.4); }
+  .tab.active { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
   
   .slot-grid { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
-  .slot-cell { width: 64px; height: 64px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; transition: all 0.2s; }
-  .slot-cell.win { border-color: var(--gold); background: rgba(255,184,77,0.2); animation: slotWin 0.5s ease-in-out infinite; }
-  @keyframes slotWin { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .slot-cell { width: 64px; height: 64px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; }
+  .slot-cell.win { border-color: var(--gold); background: rgba(255,184,77,0.2); }
   
-  .achievement { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; margin-bottom: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s; }
-  .achievement:hover { transform: translateX(-3px); }
-  .achievement.unlocked { background: linear-gradient(135deg, rgba(107,255,158,0.15), rgba(77,217,122,0.1)); border-color: rgba(107,255,158,0.4); }
+  .achievement { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; margin-bottom: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+  .achievement.unlocked { background: rgba(77,217,122,0.15); border-color: rgba(77,217,122,0.4); }
   .achievement .icon { font-size: 24px; }
   .achievement .text { flex: 1; }
   .achievement .title { font-size: 14px; font-weight: 700; }
@@ -142,19 +118,16 @@
   .achievement .check { font-size: 18px; }
   
   .chat-box { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; padding: 8px; }
-  .chat-msg { padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 80%; word-wrap: break-word; animation: msgIn 0.3s; }
-  @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .chat-msg { padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 80%; word-wrap: break-word; }
   .chat-msg.me { background: rgba(255,110,180,0.2); border: 1px solid rgba(255,110,180,0.4); align-self: flex-start; }
   .chat-msg.her { background: rgba(138,196,255,0.15); border: 1px solid rgba(138,196,255,0.3); align-self: flex-end; }
   .chat-input { display: flex; gap: 8px; margin-top: 10px; }
   .chat-input input { flex: 1; padding: 10px 14px; border-radius: 12px; border: 2px solid #3a4a7a; background: rgba(10,15,31,0.8); color: #fff; font-size: 14px; font-family: inherit; outline: none; }
-  .chat-input input:focus { border-color: var(--blue); }
   .chat-input button { padding: 10px 18px; border-radius: 12px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-weight: 700; font-family: inherit; }
   .chat-input button:disabled { opacity: 0.4; cursor: not-allowed; }
   
   .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.2s; }
-  .gallery-grid img:hover { transform: scale(1.05); }
+  .gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: pointer; }
   
   .letter { background: linear-gradient(135deg, rgba(255,110,180,0.15), rgba(166,110,255,0.15)); border: 1px solid rgba(255,110,180,0.3); padding: 18px; border-radius: 16px; font-size: 15px; line-height: 1.7; }
   
@@ -162,22 +135,18 @@
   .calendar-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
   .calendar-item .month { font-weight: 700; }
   .calendar-item .reward { font-size: 13px; color: var(--gold); font-weight: 700; }
-  .calendar-item.bday { background: linear-gradient(135deg, rgba(255,110,180,0.2), rgba(255,184,77,0.2)); border-color: rgba(255,184,77,0.5); }
-  .calendar-item .claim-btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; font-weight: 700; font-size: 12px; font-family: inherit; transition: transform 0.15s; }
-  .calendar-item .claim-btn:active { transform: scale(0.9); }
-  .calendar-item .claim-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .calendar-item.bday { background: rgba(255,184,77,0.2); border-color: rgba(255,184,77,0.5); }
+  .calendar-item .claim-btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; font-weight: 700; font-size: 12px; font-family: inherit; }
   .calendar-event { font-size: 12px; color: #8a9abf; margin-top: 4px; }
-  .calendar-item.anniversary { background: linear-gradient(135deg, rgba(255,110,180,0.3), rgba(166,110,255,0.3)); border-color: var(--pink); }
-  .calendar-item.current { border-color: var(--blue); box-shadow: 0 0 12px rgba(138,196,255,0.3); }
+  .calendar-item.anniversary { background: rgba(255,110,180,0.3); border-color: var(--pink); }
+  .calendar-item.current { border-color: var(--blue); }
   
   #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: linear-gradient(135deg, var(--green), #2ab85a); color: #fff; padding: 14px 28px; border-radius: 16px; font-weight: 800; font-size: 15px; transition: transform 0.3s; z-index: 999; }
   #toast.show { transform: translateX(-50%) translateY(0); }
   
-  .love-letter-box { background: linear-gradient(135deg, rgba(255,110,180,0.25), rgba(166,110,255,0.2)); border: 1px solid rgba(255,110,180,0.5); padding: 18px; border-radius: 16px; font-size: 15px; line-height: 1.8; font-weight: 500; animation: letterIn 0.4s ease; }
-  @keyframes letterIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .love-letter-box { background: rgba(255,110,180,0.25); border: 1px solid rgba(255,110,180,0.5); padding: 18px; border-radius: 16px; font-size: 15px; line-height: 1.8; font-weight: 500; }
   .love-letter-box .heart { font-size: 22px; display: block; text-align: center; margin-bottom: 8px; }
-  
-  .letter-locked { background: linear-gradient(135deg, rgba(138,196,255,0.15), rgba(166,110,255,0.1)); border: 1px dashed rgba(138,196,255,0.4); padding: 18px; border-radius: 16px; text-align: center; font-size: 14px; color: #8a9abf; }
+  .letter-locked { background: rgba(138,196,255,0.15); border: 1px dashed rgba(138,196,255,0.4); padding: 18px; border-radius: 16px; text-align: center; font-size: 14px; color: #8a9abf; }
   .letter-locked .lock-icon { font-size: 28px; display: block; margin-bottom: 6px; }
   .letter-locked .time { font-weight: 900; color: var(--blue); font-size: 16px; margin-top: 4px; display: block; }
   
@@ -194,36 +163,26 @@
   .stat-item .lbl { font-size: 11px; color: #8a9abf; margin-top: 2px; }
   
   .theme-switcher { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
-  .theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: transform 0.2s, border 0.2s; }
-  .theme-btn:hover { transform: scale(1.1); }
+  .theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; }
   .theme-btn.active { border-color: #fff; transform: scale(1.1); }
   .theme-btn.dark { background: linear-gradient(135deg, #0a0f1f, #2a1045); }
   .theme-btn.blue { background: linear-gradient(135deg, #0a1a2f, #104a7a); }
   .theme-btn.purple { background: linear-gradient(135deg, #1a0a2f, #4a107a); }
   
   .confetti { position: fixed; top: -10px; width: 10px; height: 10px; border-radius: 2px; z-index: 998; pointer-events: none; animation: confettiFall 2.5s linear forwards; }
-  @keyframes confettiFall {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-  }
+  @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
   
   .shake { animation: shake 0.4s ease; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
-  }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   
-  .daily-gift { background: linear-gradient(135deg, rgba(255,184,77,0.2), rgba(255,110,180,0.2)); border: 1px solid rgba(255,184,77,0.5); text-align: center; padding: 20px; }
-  .daily-gift .gift-icon { font-size: 48px; margin-bottom: 10px; animation: giftPulse 1.5s ease-in-out infinite; }
-  @keyframes giftPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .daily-gift { background: rgba(255,184,77,0.2); border: 1px solid rgba(255,184,77,0.5); text-align: center; padding: 20px; }
+  .daily-gift .gift-icon { font-size: 48px; margin-bottom: 10px; }
   
   .timer-box { text-align: center; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 12px; margin-top: 8px; }
   .timer-box .time { font-size: 22px; font-weight: 900; color: var(--gold); }
   .timer-box .lbl { font-size: 12px; color: #8a9abf; }
   
   .now-playing { font-size: 13px; color: var(--blue); font-weight: 700; text-align: center; margin-top: 8px; min-height: 18px; }
-  
   #ytPlayer { width: 100%; height: 0; overflow: hidden; }
   
   @media (max-width: 480px) {
@@ -231,8 +190,6 @@
     header { flex-direction: column; gap: 10px; }
     .greet h2 { font-size: 18px; }
     .puzzle-grid { max-width: 100%; }
-    .tabs { gap: 4px; }
-    .tab { padding: 8px 14px; font-size: 13px; }
   }
 </style>
 </head>
@@ -240,13 +197,9 @@
 
 <div id="lock">
   <h1>לולה 💙</h1>
-  <p class="hint">בחרי איך להיכנס 💫</p>
-  <input id="pw" type="password" placeholder="סיסמה (לא חובה)..." autocomplete="off">
-  <button onclick="checkPw()">כניסה עם סיסמה</button>
-  <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center;">
-    <button onclick="quickLogin('lola')" style="background:linear-gradient(135deg,#4dd97a,#2ab85a);">💙 כניסה כלולה</button>
-    <button onclick="quickLogin('admin')" style="background:linear-gradient(135deg,#a66eff,#8ac4ff);">🔐 כניסה להראל</button>
-  </div>
+  <p class="hint">רק מי שיודעת את הסיסמה 💫</p>
+  <input id="pw" type="password" placeholder="סיסמה (חובה)..." autocomplete="off">
+  <button onclick="checkPw()">כניסה</button>
   <div class="err" id="err"></div>
 </div>
 
@@ -485,8 +438,8 @@
     </div>
     <div class="card">
       <h3>🔄 פעולות</h3>
-      <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="adminResetDay()">♻️ איפוס יום (פאזל/משימה/מזל)</button>
-      <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="adminResetAll()">🗑️ איפוס הכל (בזהירות!)</button>
+      <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="adminResetDay()">♻️ איפוס יום</button>
+      <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="adminResetAll()">🗑️ איפוס הכל</button>
     </div>
   </div>
 </div>
@@ -666,32 +619,36 @@ function updateRank() {
   badge.textContent = rank.name;
 }
 
+// ── כניסה עם סיסמה — עובד! ──
 function checkPw() {
-  const v = document.getElementById("pw").value.trim().toLowerCase();
-  if (!v) {
-    document.getElementById("err").textContent = "חובה להקליד סיסמה 🔒";
+  var v = document.getElementById("pw").value.trim().toLowerCase();
+  var err = document.getElementById("err");
+
+  if (v === "") {
+    err.textContent = "חובה להקליד סיסמה 🔒";
     return;
   }
   if (v === "lola2025") {
-    quickLogin('lola');
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    err.textContent = "";
+    try { init(); } catch(e) { console.error("init error:", e); }
   } else if (v === "haral2025") {
-    quickLogin('admin');
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    err.textContent = "";
+    try { init(); } catch(e) { console.error("init error:", e); }
+    setTimeout(function() { openAdminPanel(); }, 500);
   } else {
-    document.getElementById("err").textContent = "סיסמה שגויה 😢";
-    document.getElementById("lock").classList.add("shake");
-    setTimeout(() => document.getElementById("lock").classList.remove("shake"), 400);
+    err.textContent = "סיסמה שגויה 😢";
+    var lock = document.getElementById("lock");
+    lock.classList.add("shake");
+    setTimeout(function() { lock.classList.remove("shake"); }, 400);
   }
- 
 }
-document.getElementById("pw").addEventListener("keydown", e => { if (e.key === "Enter") checkPw(); });
-
-function quickLogin(who) {
-  document.getElementById("lock").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  document.getElementById("err").textContent = "";
-  try { init(); } catch(e) { console.error("init error:", e); }
-  if (who === "admin") setTimeout(() => openAdminPanel(), 500);
-}
+document.getElementById("pw").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") checkPw();
+});
 
 function init() {
   if (initialized) return; initialized = true;
